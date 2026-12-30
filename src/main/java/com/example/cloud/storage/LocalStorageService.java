@@ -7,16 +7,17 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import com.example.cloud.config.StorageProperties;
 
 @Service
 public class LocalStorageService implements StorageService {
 
     private final Path root;
 
-    public LocalStorageService(@Value("${storage.dir}") Path root) throws IOException {
-        this.root = Files.createDirectories(root);
+    public LocalStorageService(StorageProperties properties) throws IOException {
+        this.root = Files.createDirectories(properties.dir());
     }
 
     @Override

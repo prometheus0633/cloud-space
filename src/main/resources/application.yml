@@ -1,8 +1,36 @@
 spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/cloud}
+    username: ${DB_USER:cloud}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
   servlet:
     multipart:
       max-file-size: 50MB
       max-request-size: 51MB
 
+server:
+  # Only Caddy, on the same machine, talks to the app.
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  forward-headers-strategy: native
+  servlet:
+    session:
+      timeout: 12h
+      cookie:
+        http-only: true
+        secure: true
+        same-site: lax
+  tomcat:
+    # Read oversized uploads to the end so the browser gets the 413 answer.
+    max-swallow-size: 100MB
+
 storage:
   dir: ${STORAGE_DIR:storage}
+  default-quota: ${DEFAULT_QUOTA:500MB}
+
+auth:
+  # Open only while you create your own account.
+  signup-open: ${SIGNUP_OPEN:false}
