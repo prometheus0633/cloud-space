@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to Cloud Space</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sky tall">
+  <svg class="clouds" aria-hidden="true" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice">
+    <path fill="#c4e2ff" d="M0 220V120A110 110 0 0 1 180 90A130 130 0 0 1 400 84A90 90 0 0 1 550 120A100 100 0 0 1 720 130A95 95 0 0 1 880 112A140 140 0 0 1 1120 80A110 110 0 0 1 1300 96A85 85 0 0 1 1440 124V220Z"/>
+    <path fill="#fff" d="M0 220V176A75 75 0 0 1 130 160A115 115 0 0 1 330 150A80 80 0 0 1 470 172A95 95 0 0 1 640 180A90 90 0 0 1 790 156A130 130 0 0 1 1010 146A85 85 0 0 1 1160 172A80 80 0 0 1 1300 164A80 80 0 0 1 1440 180V220Z"/>
+  </svg>
+  <div class="wrap bar">
+    <svg aria-hidden="true" width="40" height="28" viewBox="0 0 40 28"><path fill="#0c1b2a" d="M10 28A9 9 0 0 1 8 10.3A12 12 0 0 1 30.6 9.6A9.3 9.3 0 0 1 30.5 28Z"/></svg>
+    <span class="brand">Cloud Space</span>
+  </div>
+</header>
+<main>
+  <form id="form" class="account">
+    <h1 id="title">Sign in</h1>
+    <p id="message" class="notice" role="alert" hidden></p>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" maxlength="254" required>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="hint" required>
+      <small id="hint" hidden>Use at least 12 characters.</small>
+    </div>
+    <button id="submit" class="primary">Sign in</button>
+    <p class="switch"><span id="question">No account yet?</span> <button id="switch" type="button" class="link">Create account</button></p>
+  </form>
+</main>
+<script type="module" src="login.js"></script>
+</body>
+</html>
