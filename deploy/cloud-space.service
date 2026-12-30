@@ -1,0 +1,20 @@
+[Unit]
+Description=Cloud Space
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+User=cloud
+EnvironmentFile=/etc/cloud-space.env
+ExecStart=/usr/bin/java -XX:MaxRAMPercentage=50 -jar /opt/cloud-space/app.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/cloud/storage
+
+[Install]
+WantedBy=multi-user.target
