@@ -1,0 +1,36 @@
+# Runs the app and its database on your computer. Start it with ./local.sh
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cloud
+      POSTGRES_DB: cloud
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run ./local.sh}
+    volumes:
+      - ${CLOUD_DATA:?Run ./local.sh}/database:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U cloud
+      interval: 2s
+      retries: 30
+
+  app:
+    image: eclipse-temurin:21-jre
+    restart: unless-stopped
+    command: java -jar /app.jar
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      DB_URL: jdbc:postgresql://db:5432/cloud
+      DB_PASSWORD: ${DB_PASSWORD}
+      STORAGE_DIR: /storage
+      DEFAULT_QUOTA: ${DEFAULT_QUOTA:-500MB}
+      SIGNUP_OPEN: "true"
+    volumes:
+      - ./target/cloud-space-0.1.0-SNAPSHOT.jar:/app.jar:ro
+      - ${CLOUD_DATA}/files:/storage
+    ports:
+      # Only this computer can open it.
+      - 127.0.0.1:${APP_PORT:-8080}:8080

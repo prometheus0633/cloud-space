@@ -2,14 +2,16 @@
 
 A personal cloud storage app built with Java and Spring Boot.
 
-## Run
+## Run on your computer
 
-Needs Java 21 or newer, Maven and PostgreSQL. The tests also need Docker.
+    ./local.sh
 
-    DB_PASSWORD=... mvn spring-boot:run
+Then open http://localhost:8080. It needs only Docker. `./local.sh stop` stops it and keeps the data.
 
-Settings and their defaults are in `src/main/resources/application.yml`. Set `SIGNUP_OPEN=true` to create your
-account, then turn it off again.
+The first run creates `.env`, which says where the data goes (`CLOUD_DATA`, by default `~/goinfre/cloudsp`) and how much
+space a new account gets (`DEFAULT_QUOTA`). Uploads go to `files/` in that folder and PostgreSQL uses `database/`.
+
+All settings and their defaults are in `src/main/resources/application.yml`.
 
 ## Test and build
 
