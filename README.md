@@ -4,9 +4,10 @@ A personal cloud storage app built with Java and Spring Boot.
 
 ## Run on your computer
 
-    ./local.sh
+    make up
 
-Then open http://localhost:8080. It needs only Docker. `./local.sh stop` stops it and keeps the data.
+Then open http://localhost:8080. It needs only Docker. `make down` stops it and keeps the data, and `make` lists
+every command.
 
 The first run creates `.env`, which says where the data goes (`CLOUD_DATA`, by default `~/goinfre/cloudsp`) and how much
 space a new account gets (`DEFAULT_QUOTA`). Uploads go to `files/` in that folder and PostgreSQL uses `database/`.
@@ -15,7 +16,7 @@ All settings and their defaults are in `src/main/resources/application.yml`.
 
 ## Test and build
 
-    deploy/build.sh
+    make test
 
 This needs only Docker.
 
