@@ -13,10 +13,10 @@ account, then turn it off again.
 
 ## Roadmap
 
-- [ ] Upload and download one file
-- [ ] PostgreSQL, Flyway, file list and delete
+- [x] Upload and download one file
+- [x] PostgreSQL, Flyway, file list and delete
 - [x] Accounts, login and owner checks
-- [ ] Size limit and quota
+- [x] Size limit and quota
 - [ ] Web pages
-- [ ] Test that one user cannot reach another user's file
+- [x] Test that one user cannot reach another user's file
 - [ ] Deploy with HTTPS and test restoring a backup
